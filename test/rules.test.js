@@ -259,3 +259,17 @@ test("other comparisons follow CPR's dmg modifier", () => {
     false,
   );
 });
+
+test("a die counts if its natural or raised result meets the rule, even under < and <=", () => {
+  // Decided 2026-12-25 (v13 port spec, question 1): raising a die never removes a critical CPR gives.
+  const atMostTwo = { count: 2, op: "<=", threshold: 2 };
+  assert.equal(countsTowardCritical(2, 3, true, atMostTwo), true);
+  assert.equal(countsTowardCritical(3, 4, true, atMostTwo), false);
+  assert.equal(isFullBlastCritical([1, 2], false, true, atMostTwo), true);
+  assert.equal(
+    isFullBlastCritical([1, 2], false, true, atMostTwo),
+    isFullBlastCritical([1, 2], false, false, atMostTwo),
+  );
+  const underThree = { count: 2, op: "<", threshold: 3 };
+  assert.equal(isFullBlastCritical([2, 2], true, true, underThree), true);
+});
