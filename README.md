@@ -1,6 +1,6 @@
 # Autofire Homebrew for Cyberpunk RED
 
-Homebrew Autofire rules for Cyberpunk RED in Foundry VTT v12. The first rule is Full Blast: spend double ammunition on an Autofire attack for more damage.
+Homebrew Autofire rules for Cyberpunk RED in Foundry VTT v13. The first rule is Full Blast: spend double ammunition on an Autofire attack for more damage.
 
 ## Credit
 
@@ -15,7 +15,7 @@ When you attack with Autofire, a prompt asks whether to Full Blast. Every Autofi
 
 ![The Full Blast prompt for an assault rifle with 25 rounds loaded](docs/screenshots/2026-10-06-full-blast-prompt-after.png)
 
-Full Blast damage adds 1 to each of the 2d6 before the Autofire multiplier. A die cannot be raised above 6, so a natural 6 stays 6: the total is (d1 + d2 + 2) x multiplier + other modifiers, less 1 x multiplier for each natural 6. The damage card shows a line such as "Full Blast! +1 per die (6 + 5)" above the Autofire multiplier, and lists the bonus as a "Full Blast (+1 per die)" modifier in the breakdown. Die images keep the natural rolls. Critical injuries need two natural 6s, and the +5 critical bonus is unchanged.
+Full Blast damage adds 1 to each of the 2d6 before the Autofire multiplier. A die cannot be raised above 6, so a natural 6 stays 6: the total is (d1 + d2 + 2) x multiplier + other modifiers, less 1 x multiplier for each natural 6. The damage card shows a line such as "Full Blast! +1 per die (6 + 5)" above the Autofire multiplier, and lists the bonus as a "Full Blast (+1 per die)" modifier in the breakdown. Die images keep the natural rolls. Criticals follow Cyberpunk RED's rule (two natural 6s by default), and the critical bonus is unchanged.
 
 ![A Full Blast damage card: natural 5 and 4 become 6 + 5, times 4 for 44](docs/screenshots/2026-10-06-full-blast-damage-line.png)
 
@@ -26,7 +26,7 @@ The damage dialog has a "Full Blast?" checkbox for Autofire damage (see Settings
 Three world settings, all off by default and independent:
 
 - **Allow dice results to be modified above 6**: a natural 6 becomes 7, so the total is always (d1 + d2 + 2) x multiplier + other modifiers.
-- **Count modified dice towards criticals**: a die Full Blast raises to 6 or more counts toward the critical, as a natural 6 does. A natural 5 then counts, and so does a natural 6 raised to 7. Natural 6s always count.
+- **Count modified dice towards criticals**: a die Full Blast raises to 6 or more counts toward the critical, as a natural 6 does. A natural 5 then counts, and so does a natural 6 raised to 7. Natural 6s always count. The setting uses the critical rule Cyberpunk RED gives the damage roll; in Cyberpunk RED 0.93.2 that is always two dice at 6 or more for Autofire, whatever the weapon's or ammunition's own critical settings.
 - **Require the Adjustable Gas Piston for Full Blast**: only a weapon with the Adjustable Gas Piston installed gets the prompt. Other Autofire weapons fire standard Autofire, and their damage dialog has no "Full Blast?" checkbox unless the roll started as Full Blast. The piston is in the **Autofire Homebrew Items** compendium; install it in a weapon like any upgrade. It takes no slot. Full Blast cards made before the setting was turned on still roll Full Blast damage.
 
 With Pneuma's Combat Tools, the second setting changes CPR's damage card (the +5 and "Critical Damage") but not Pneuma's critical injury button, which counts natural 6s only.
@@ -40,7 +40,7 @@ With Pneuma's Combat Tools, the second setting changes CPR's damage card (the +5
 
 ## Pneuma's Combat Tools
 
-Verified with Pneuma's Combat Tools 0.9.16. It is optional; nothing changes when it is not active.
+Verified with Pneuma's Combat Tools 0.9.16 on Foundry v12; not yet verified on Foundry v13. It is optional; nothing changes when it is not active.
 
 - Autofire attacks from Pneuma's token HUD, and sheet attacks Pneuma routes through its exchange, show the Full Blast prompt (subject to the Gas Piston setting) and spend the Full Blast cost.
 - Pneuma's damage button on a Full Blast attack rolls Full Blast damage. A click rolls at once; Shift-click opens CPR's damage dialog, which shows "Full Blast?" checked. (Before Pneuma 0.9.15 the two were the other way round.)
@@ -50,9 +50,11 @@ Verified with Pneuma's Combat Tools 0.9.16. It is optional; nothing changes when
 
 ## Requirements
 
-- Foundry VTT v12 (verified 12.343)
-- Cyberpunk RED Core (verified 0.92.4)
+- Foundry VTT v13
+- Cyberpunk RED Core 0.93.0 or later (verified 0.93.2)
 - libWrapper
+
+For a Foundry v12 world on Cyberpunk RED Core 0.92.4, install version 0.4.0, the last release for v12: use the manifest URL `https://github.com/TheCadoc/cpr-autofire-homebrew/releases/download/v0.4.0/module.json`.
 
 ## Install
 

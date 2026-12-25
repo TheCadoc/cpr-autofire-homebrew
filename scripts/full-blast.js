@@ -1,5 +1,6 @@
 import {
   canFullBlast,
+  criticalRule,
   fullBlastBonus,
   fullBlastFaces,
   fullBlastRounds,
@@ -15,6 +16,7 @@ const DAMAGE_CARD_TEMPLATE = `modules/${MODULE_ID}/templates/full-blast-damage-c
 const LINE_HELPER = "cprAutofireHomebrewDamageLine";
 const LINE_CLASS = `${MARKER_CLASS}-line`;
 const PROMPT_CLASS = `${MODULE_ID}-prompt`;
+const ROW_CLASS = `${MODULE_ID}-row`;
 const DAMAGE_TYPE = "fullblast";
 const ITEM = "CONFIG.Item.documentClass.prototype";
 const ABOVE_SIX_SETTING = "modifiedAboveSix";
@@ -68,7 +70,7 @@ export function register() {
   );
   Handlebars.registerHelper(LINE_HELPER, insertDamageLine);
   Hooks.on("renderCPRRollDialog", addDamageCheckbox);
-  Hooks.on("renderChatMessage", retargetDamageButton);
+  Hooks.on("renderChatMessageHTML", retargetDamageButton);
 }
 
 /** Whether this weapon may Full Blast under the "Require the Adjustable Gas Piston" setting. */
@@ -116,7 +118,7 @@ function decorateAttack(roll, item) {
     if (choice === "fullBlast") {
       this.isFullBlast = true;
       this.fullBlastBaseCard = this.rollCard;
-      await getTemplate(this.fullBlastBaseCard); // registers it as a partial
+      await foundry.applications.handlebars.getTemplate(this.fullBlastBaseCard); // registers it as a partial
       this.rollCard = CARD_TEMPLATE;
       this.rollTitle = t("FullBlast.Title", { name: this.rollTitle });
     }
@@ -146,6 +148,7 @@ function promptFullBlast(weapon, loaded, standard) {
       {
         action: "fullBlast",
         label: t("FullBlast.ButtonFullBlast", { rounds: required }),
+        disabled: !allowed,
       },
       {
         action: "standard",
@@ -154,11 +157,6 @@ function promptFullBlast(weapon, loaded, standard) {
       },
     ],
     rejectClose: false,
-    render: (event, element) => {
-      if (!allowed) {
-        element.querySelector('[data-action="fullBlast"]').disabled = true;
-      }
-    },
   });
 }
 
@@ -206,12 +204,18 @@ function decorateDamage(roll, fullBlast, checkbox) {
     this.rollTitle = fullBlastTitle;
     return base + bonus;
   };
-  // With the setting off, CPR's own rule decides: natural 6s only.
+  // With the setting off, CPR's own rule decides from the natural dice. With it on, the same rule
+  // (CPR's `dmg` modifier stores it on the damage term) also counts the raised dice.
   roll.wasCritSuccess = function wasCritSuccess() {
     if (!(this.isAutofire && this.isFullBlast && setting(CRITICAL_SETTING))) {
       return Object.getPrototypeOf(this).wasCritSuccess.call(this);
     }
-    return isFullBlastCritical(this.faces, setting(ABOVE_SIX_SETTING), true);
+    return isFullBlastCritical(
+      this.faces,
+      setting(ABOVE_SIX_SETTING),
+      true,
+      criticalRule(this.dice?.[0]?.options?.cprDamageCrit),
+    );
   };
   if (checkbox) damageRolls.add(roll);
 }
@@ -240,29 +244,37 @@ function insertDamageLine(line, options) {
   return new Handlebars.SafeString(card.innerHTML);
 }
 
-/** "Full Blast?" after CPR's multiplier row. CPR's submitOnChange saves it onto the roll. */
-function addDamageCheckbox(app, html) {
+/**
+ * "Full Blast?" after CPR's multiplier row. CPR's dialog submits on every change, merges the form into
+ * the roll, and re-renders, so this runs on each render and the checkbox reads its state from the roll.
+ */
+function addDamageCheckbox(app, element) {
   const roll = app.rollData;
   if (!damageRolls.has(roll) || !roll.isAutofire) return;
-  const anchor = html
-    .find('input[name="autofireMultiplier"]')
-    .closest("li.dialog-item");
-  if (!anchor.length) return;
-  anchor.after(`<li class="dialog-item flexrow ${MODULE_ID}-row">
+  if (element.querySelector(`.${ROW_CLASS}`)) return;
+  const anchor = element
+    .querySelector('input[name="autofireMultiplier"]')
+    ?.closest("li.dialog-item");
+  if (!anchor) return;
+  anchor.insertAdjacentHTML(
+    "afterend",
+    `<li class="dialog-item flexrow ${ROW_CLASS}">
     <div class="dialog-item-name text-nowrap">${t("FullBlast.DamageCheckbox")}</div>
     <div class="dialog-item-input text-nowrap">
-      <input type="checkbox" name="isFullBlast" data-dtype="Boolean"${roll.isFullBlast ? " checked" : ""} />
+      <input type="checkbox" name="isFullBlast"${roll.isFullBlast ? " checked" : ""} />
     </div>
-  </li>`);
+  </li>`,
+  );
 }
 
 /** Render-time only: the stored card keeps "autofire", so it rolls Autofire damage if this module is off. */
-function retargetDamageButton(message, html) {
-  html
-    .find(
-      `.${MARKER_CLASS} [data-action="rollDamage"][data-attack-type="autofire"]`,
-    )
-    .attr("data-attack-type", DAMAGE_TYPE)
-    .find("[data-tooltip]")
-    .attr("data-tooltip", t("FullBlast.DamageTooltip"));
+function retargetDamageButton(message, element) {
+  for (const button of element.querySelectorAll(
+    `.${MARKER_CLASS} [data-action="rollDamage"][data-attack-type="autofire"]`,
+  )) {
+    button.dataset.attackType = DAMAGE_TYPE;
+    button
+      .querySelector("[data-tooltip]")
+      ?.setAttribute("data-tooltip", t("FullBlast.DamageTooltip"));
+  }
 }

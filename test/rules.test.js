@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import {
   canFullBlast,
   countsTowardCritical,
+  criticalRule,
   fullBlastBonus,
   fullBlastFaces,
   fullBlastRounds,
   isFullBlastCritical,
+  RAW_CRITICAL,
 } from "../scripts/rules.js";
 
 const sum = (values) => values.reduce((total, value) => total + value, 0);
@@ -173,4 +175,101 @@ test("Full Blast damage per setting combination", () => {
     assert.equal(total([6, 6], 3), aboveSix ? 42 : 36, label);
     assert.equal(total([5, 4], 2), 22, label);
   }
+});
+
+test("criticalRule reads CPR's dmg options and falls back to the raw rule", () => {
+  assert.deepEqual(RAW_CRITICAL, { count: 2, op: ">=", threshold: 6 });
+  assert.deepEqual(criticalRule({ count: 3, op: ">=", threshold: 5 }), {
+    count: 3,
+    op: ">=",
+    threshold: 5,
+  });
+  assert.deepEqual(criticalRule({ count: 0, op: ">=", threshold: 6 }), {
+    count: 0,
+    op: ">=",
+    threshold: 6,
+  });
+  assert.equal(criticalRule({ count: 2, op: "!", threshold: 5 }).op, ">=");
+  for (const raw of [
+    undefined,
+    null,
+    {},
+    { count: 2 },
+    { count: -1, threshold: 6 },
+    { count: "2", threshold: 6 },
+    { count: 2, threshold: 5.5 },
+  ]) {
+    assert.equal(criticalRule(raw), RAW_CRITICAL, JSON.stringify(raw));
+  }
+});
+
+test("the raw rule matches the three-argument behaviour", () => {
+  for (let d1 = 1; d1 <= 6; d1 += 1) {
+    for (let d2 = 1; d2 <= 6; d2 += 1) {
+      for (const [aboveSix, countModified] of COMBOS) {
+        assert.equal(
+          isFullBlastCritical([d1, d2], aboveSix, countModified, RAW_CRITICAL),
+          isFullBlastCritical([d1, d2], aboveSix, countModified),
+        );
+      }
+    }
+  }
+});
+
+test("a lower critical threshold lets a raised die reach it", () => {
+  const rule = { count: 2, op: ">=", threshold: 5 };
+  // Natural 5s meet the threshold on their own.
+  assert.equal(isFullBlastCritical([5, 5], false, false, rule), true);
+  // A natural 4 raised to 5 counts only with modified dice counting.
+  assert.equal(isFullBlastCritical([5, 4], false, false, rule), false);
+  assert.equal(isFullBlastCritical([5, 4], false, true, rule), true);
+  assert.equal(isFullBlastCritical([4, 3], false, true, rule), false);
+});
+
+test("a higher critical count needs that many dice", () => {
+  const rule = { count: 3, op: ">=", threshold: 6 };
+  assert.equal(isFullBlastCritical([6, 6], true, true, rule), false);
+});
+
+test("a critical count of 0 never crits", () => {
+  const rule = { count: 0, op: ">=", threshold: 6 };
+  for (const [aboveSix, countModified] of COMBOS) {
+    assert.equal(
+      isFullBlastCritical([6, 6], aboveSix, countModified, rule),
+      false,
+    );
+  }
+});
+
+test("other comparisons follow CPR's dmg modifier", () => {
+  assert.equal(
+    countsTowardCritical(6, 7, false, { op: "=", threshold: 6 }),
+    true,
+  );
+  assert.equal(
+    countsTowardCritical(5, 6, true, { op: "=", threshold: 6 }),
+    true,
+  );
+  assert.equal(
+    countsTowardCritical(5, 6, true, { op: ">", threshold: 5 }),
+    true,
+  );
+  assert.equal(
+    countsTowardCritical(5, 6, false, { op: ">", threshold: 5 }),
+    false,
+  );
+});
+
+test("a die counts if its natural or raised result meets the rule, even under < and <=", () => {
+  // Decided 2026-12-25 (v13 port spec, question 1): raising a die never removes a critical CPR gives.
+  const atMostTwo = { count: 2, op: "<=", threshold: 2 };
+  assert.equal(countsTowardCritical(2, 3, true, atMostTwo), true);
+  assert.equal(countsTowardCritical(3, 4, true, atMostTwo), false);
+  assert.equal(isFullBlastCritical([1, 2], false, true, atMostTwo), true);
+  assert.equal(
+    isFullBlastCritical([1, 2], false, true, atMostTwo),
+    isFullBlastCritical([1, 2], false, false, atMostTwo),
+  );
+  const underThree = { count: 2, op: "<", threshold: 3 };
+  assert.equal(isFullBlastCritical([2, 2], true, true, underThree), true);
 });

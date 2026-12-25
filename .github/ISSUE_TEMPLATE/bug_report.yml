@@ -9,21 +9,21 @@ body:
     id: foundry
     attributes:
       label: Foundry VTT version
-      placeholder: "12.343"
+      placeholder: "13.350"
     validations:
       required: true
   - type: input
     id: cpr
     attributes:
       label: Cyberpunk RED Core version
-      placeholder: "0.92.4"
+      placeholder: "0.93.2"
     validations:
       required: true
   - type: input
     id: module
     attributes:
       label: Module version
-      placeholder: "0.3.0"
+      placeholder: "0.5.0"
     validations:
       required: true
   - type: input

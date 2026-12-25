@@ -26,7 +26,7 @@ export function registerPneuma() {
     type: String,
     default: "",
   });
-  Hooks.on("renderChatMessage", decorateExchange);
+  Hooks.on("renderChatMessageHTML", decorateExchange);
   Hooks.once("ready", warnUnverifiedPneuma);
 }
 
@@ -39,8 +39,7 @@ function exchangeOf(message) {
 }
 
 /** Render-time only: the title, the damage tooltip, and the click capture on Full Blast exchanges. */
-function decorateExchange(message, html) {
-  const root = html[0];
+function decorateExchange(message, root) {
   if (!root || !hasClassToken(exchangeOf(message)?.html, MARKER_CLASS)) return;
   for (const name of root.querySelectorAll(
     `.pneuma-attack-name:not([${TITLED}])`,
