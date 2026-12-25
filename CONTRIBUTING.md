@@ -1,6 +1,6 @@
 # Contributing
 
-This module targets Foundry VTT v12 (verified 12.343) and Cyberpunk RED Core 0.92.4. It is plain ES modules. The only build step compiles the compendium packs (`npm run packs`).
+This module targets Foundry VTT v13 and Cyberpunk RED Core 0.93 (verified 0.93.2). Version 0.4.0 was the last release for Foundry v12. It is plain ES modules. The only build step compiles the compendium packs (`npm run packs`).
 
 ## Setup
 
@@ -25,7 +25,8 @@ CI runs `npm run packs`, `npm test`, `npm run lint`, `npm run format:check`, and
 
 - Branch from `main`, and keep each PR to one change.
 - Put rule math in pure modules with no Foundry globals, like `scripts/rules.js`, and unit-test it in `test/`.
-- In the PR description, list the steps you ran in Foundry and what you saw. Add screenshots for anything visible.
+- In the PR description, list the steps you ran in Foundry and what you saw. Add screenshots for anything visible. The checklist in `docs/manual-test.md` covers every feature; run it all before a release.
+- Render hooks get an `HTMLElement`, not jQuery: use `renderChatMessageHTML` and DOM methods. Use `foundry.applications.*` (for example `foundry.applications.handlebars.getTemplate`), not the deprecated globals.
 - Don't import Cyberpunk RED internals from `/systems/cyberpunk-red-core/modules/...`. Use Foundry hooks, libWrapper, and `game.cpr`; internal imports break when the system refactors.
 
 ## Design docs
