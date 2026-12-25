@@ -9,8 +9,8 @@ export default [
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...globals.jquery,
-        // Foundry v12 runtime globals; extend as the module needs more.
+        // Foundry v13 runtime globals; extend as the module needs more. jQuery and the deprecated
+        // template and Dialog globals are left out so lint flags them: use the DOM and foundry.applications.*.
         foundry: "readonly",
         game: "readonly",
         canvas: "readonly",
@@ -22,11 +22,7 @@ export default [
         Item: "readonly",
         ChatMessage: "readonly",
         Roll: "readonly",
-        Dialog: "readonly",
         Handlebars: "readonly",
-        renderTemplate: "readonly",
-        loadTemplates: "readonly",
-        getTemplate: "readonly",
         libWrapper: "readonly",
         fromUuid: "readonly",
         fromUuidSync: "readonly",
