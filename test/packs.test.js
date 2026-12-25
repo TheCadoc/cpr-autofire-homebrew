@@ -41,6 +41,6 @@ test("the Adjustable Gas Piston is a flagged, slotless weapon upgrade", () => {
   assert.equal(piston.system.type, "weapon");
   assert.equal(piston.system.size, 0);
   assert.equal(piston.system.price.market, 1000);
-  assert.equal(piston.flags["cyberpunk-red-core"]._migration.current, 38);
+  assert.equal(piston.flags["cyberpunk-red-core"]._migration.current, 50);
   assert.match(piston.system.description.value, /u\/Infernox-Ratchet/);
 });

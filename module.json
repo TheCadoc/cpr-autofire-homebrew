@@ -2,8 +2,8 @@
   "id": "cpr-autofire-homebrew",
   "title": "Autofire Homebrew for Cyberpunk RED",
   "description": "Homebrew Autofire rules for Cyberpunk RED. Full Blast, adapted from Infernox-Ratchet's Adjustable Gas Piston: spend double ammunition to add 1 to each damage die (max 6) before the Autofire multiplier.",
-  "version": "0.4.0",
-  "compatibility": { "minimum": "12", "verified": "12.343", "maximum": "12" },
+  "version": "0.5.0",
+  "compatibility": { "minimum": "13", "verified": "13", "maximum": "13" },
   "authors": [
     { "name": "Lukasz Dobbek", "url": "https://github.com/TheCadoc" }
   ],
@@ -24,7 +24,7 @@
       {
         "id": "cyberpunk-red-core",
         "type": "system",
-        "compatibility": { "verified": "0.92.4" }
+        "compatibility": { "minimum": "0.93.0", "verified": "0.93.2" }
       }
     ],
     "requires": [{ "id": "lib-wrapper", "type": "module" }]

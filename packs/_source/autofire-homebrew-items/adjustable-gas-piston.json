@@ -15,6 +15,6 @@
   "effects": [],
   "flags": {
     "cpr-autofire-homebrew": { "gasPiston": true },
-    "cyberpunk-red-core": { "_migration": { "current": 38 } }
+    "cyberpunk-red-core": { "_migration": { "current": 50 } }
   }
 }
