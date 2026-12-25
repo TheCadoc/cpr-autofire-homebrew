@@ -1,7 +1,7 @@
 # Foundry v13 and Cyberpunk RED 0.93 port design spec
 
 - Date: 2026-12-25
-- Status: approved 2026-12-25 for decisions 1 and 6 (Lukasz: "we will develop for v13 moving forward"; question 1 answered). Decisions 2 to 5, 7 and 8 are proposed and implemented on `feat/foundry-v13`; they await review and the live test (section 7).
+- Status: approved 2026-12-25 for decisions 1 and 6 (Lukasz: "we will develop for v13 moving forward"; questions 1 and 3 answered). Decisions 2 to 5, 7 and 8 are proposed and implemented on `feat/foundry-v13`; they await review and the live test (section 7).
 - Module: `cpr-autofire-homebrew` (this repo), 0.4.0 → 0.5.0
 - Plan: `docs/superpowers/plans/2026-12-25-foundry-v13-port.md`
 - Reviewed against: Cyberpunk RED Core v0.93.2 (`foundry-cpr/reference/fvtt-cyberpunk-red-core`, tag v0.93.2, `7fdc80d`), compared with v0.92.4; Foundry VTT v13 API docs (13.350).
@@ -62,7 +62,7 @@ No new files in `scripts/`. Changes:
 
 1. Decision 6: should a critical rule other than `>=` count raised dice at all? CPR's `<` and `<=` rules would make raising a die move it away from the critical. Decided 2026-12-25: count a die if its natural or raised result meets the rule, for every comparison. This never removes a critical CPR would give.
 2. Decision 8: does Pneuma's Combat Tools support Foundry v13, and which version? Its source location is not recorded in this repo.
-3. Should `module.json`'s Foundry `verified` field name the exact v13 build once tested? It says `"13"` until the live test.
+3. Should `module.json`'s Foundry `verified` field name the exact v13 build once tested? Decided 2026-12-25: yes. It says `"13"` until the live test, then the exact build tested (for example `"13.350"`), in the same PR.
 
 ## 7. Testing and acceptance
 
