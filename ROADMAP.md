@@ -7,7 +7,7 @@ Where each piece of work stands. Update this file in the PR that changes a statu
 | Module | Foundry | Cyberpunk RED Core | Pneuma's Combat Tools | Released    |
 | ------ | ------- | ------------------ | --------------------- | ----------- |
 | 0.3.0  | 12.343  | 0.92.4             | 0.9.16                | 2026-10-13  |
-| 0.4.0  | 12.343  | 0.92.4             | 0.9.16                | not yet     |
+| 0.4.0  | 12.343  | 0.92.4             | 0.9.16                | 2026-12-25  |
 | 0.5.0  | 13      | 0.93.2             | not verified on v13   | in progress |
 
 0.4.0 is the last release for Foundry v12. The weekly upstream check (`.github/workflows/upstream.yml`) opens an issue when Cyberpunk RED Core releases a version this table doesn't name.
@@ -16,7 +16,6 @@ Where each piece of work stands. Update this file in the PR that changes a statu
 
 | Work                           | Spec                                                   | Status                                                                                     | Next action                                                                           |
 | ------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Release 0.4.0                  | -                                                      | Merged in #14 on 2026-10-26, never released.                                               | `gh release create v0.4.0 --generate-notes` from `main` before the v13 port merges.   |
 | Foundry v13 port (0.5.0)       | `specs/2026-12-25-foundry-v13-port-design.md`          | Draft PR #15. Code done, unit-tested; not yet run in Foundry.                              | Run `docs/manual-test.md` on Foundry v13 with CPR 0.93.2.                             |
 | Autofire Compendium items      | `specs/2026-10-11-autofire-compendium-items-design.md` | Draft; decisions C1 to C6 open.                                                            | Decide C1 (first batch: Muzzle Brake I1 and I2 proposed). Re-check facts on CPR 0.93. |
 | Suppressive Fire house rule    | `specs/2026-10-11-suppressive-fire-design.md`          | Draft; section 4 decision table open. Pneuma facts are from 0.9.16 on v12.                 | Fill section 4. Re-check once Pneuma's v13 status is known.                           |
