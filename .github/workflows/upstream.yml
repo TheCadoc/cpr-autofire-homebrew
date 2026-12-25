@@ -1,0 +1,33 @@
+name: Upstream check
+
+# Weekly: opens an issue when a new Cyberpunk RED Core release, or the Foundry versions it supports,
+# no longer match module.json. One issue per CPR release; nothing happens while module.json is current.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: check
+        run: node .github/scripts/check-upstream.mjs
+      - name: Open an issue for this release
+        if: steps.check.outputs.drift == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: "Upstream: Cyberpunk RED Core ${{ steps.check.outputs.tag }}"
+        run: |
+          if [ -z "$(gh issue list --state all --search "\"$TITLE\" in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$TITLE" --body-file upstream-report.md
+          fi
