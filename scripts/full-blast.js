@@ -1,5 +1,6 @@
 import {
   canFullBlast,
+  criticalRule,
   fullBlastBonus,
   fullBlastFaces,
   fullBlastRounds,
@@ -206,12 +207,18 @@ function decorateDamage(roll, fullBlast, checkbox) {
     this.rollTitle = fullBlastTitle;
     return base + bonus;
   };
-  // With the setting off, CPR's own rule decides: natural 6s only.
+  // With the setting off, CPR's own rule decides from the natural dice. With it on, the same rule
+  // (CPR's `dmg` modifier stores it on the damage term) also counts the raised dice.
   roll.wasCritSuccess = function wasCritSuccess() {
     if (!(this.isAutofire && this.isFullBlast && setting(CRITICAL_SETTING))) {
       return Object.getPrototypeOf(this).wasCritSuccess.call(this);
     }
-    return isFullBlastCritical(this.faces, setting(ABOVE_SIX_SETTING), true);
+    return isFullBlastCritical(
+      this.faces,
+      setting(ABOVE_SIX_SETTING),
+      true,
+      criticalRule(this.dice?.[0]?.options?.cprDamageCrit),
+    );
   };
   if (checkbox) damageRolls.add(roll);
 }
