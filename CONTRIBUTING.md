@@ -30,6 +30,8 @@ CI runs `npm run packs`, `npm test`, `npm run lint`, `npm run format:check`, and
 
 ## Design docs
 
+`ROADMAP.md` lists what each piece of work is waiting on and the versions each release was verified with. Update it in the PR that changes a status.
+
 Each feature's design spec is in `docs/superpowers/specs/` and its implementation plan in `docs/superpowers/plans/`. Read the spec for a rule before changing how it behaves.
 
 ## New homebrew rules
